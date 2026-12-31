@@ -1083,7 +1083,7 @@ export const calculators: Record<string, CalculatorSchema> = {
       let tax = 0;
       let prevLimit = 0;
 
-      for (let b of brackets) {
+      for (const b of brackets) {
         if (taxable > b.limit) {
           tax += (b.limit - prevLimit) * b.rate;
           prevLimit = b.limit;
@@ -1762,7 +1762,7 @@ export const calculators: Record<string, CalculatorSchema> = {
       const t1 = h1 * 60 + m1;
       const t2 = h2 * 60 + m2;
 
-      let diff = op === '+' ? t1 + t2 : t1 - t2;
+      const diff = op === '+' ? t1 + t2 : t1 - t2;
       const absDiff = Math.abs(diff);
 
       const outH = Math.floor(absDiff / 60);
@@ -1804,7 +1804,7 @@ export const calculators: Record<string, CalculatorSchema> = {
         return { results: { hoursWorked: 'Enter correct format (HH:MM)' } };
       }
 
-      let m1 = p1[0] * 60 + p1[1];
+      const m1 = p1[0] * 60 + p1[1];
       let m2 = p2[0] * 60 + p2[1];
 
       if (m2 < m1) m2 += 1440;
@@ -1961,7 +1961,7 @@ export const calculators: Record<string, CalculatorSchema> = {
         return { results: { netmask: 'Invalid IP', netAddr: 'N/A', hosts: 'N/A' } };
       }
 
-      let maskBinary = ''.padStart(cidr, '1').padEnd(32, '0');
+      const maskBinary = ''.padStart(cidr, '1').padEnd(32, '0');
       const maskOctets: number[] = [];
       for (let i = 0; i < 4; i++) {
         maskOctets.push(parseInt(maskBinary.slice(i * 8, i * 8 + 8), 2));

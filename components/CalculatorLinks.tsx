@@ -19,9 +19,14 @@ export default function CalculatorLinks({ currentId }: { currentId: string }) {
       related = [...related, ...others];
     }
 
-    // Shuffle and pick top 3
-    const shuffled = related.sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, 3).map(id => calculators[id]);
+    // Pick top 3 deterministically based on currentId to keep render pure and SSR-safe
+    const seed = currentId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+    const ordered = [...related].sort((a, b) => {
+      const ha = (a.charCodeAt(0) * 31 + seed) % 97;
+      const hb = (b.charCodeAt(0) * 31 + seed) % 97;
+      return ha - hb;
+    });
+    return ordered.slice(0, 3).map(id => calculators[id]);
   }, [currentId]);
 
   if (relatedCalculators.length === 0) return null;

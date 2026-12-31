@@ -38,7 +38,7 @@ export default function Dashboard() {
     e.preventDefault();
     e.stopPropagation();
     
-    let updated = [...bookmarks];
+    const updated = [...bookmarks];
     const idx = updated.indexOf(id);
     if (idx === -1) {
       updated.push(id);
