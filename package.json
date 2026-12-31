@@ -1,7 +1,17 @@
 {
   "name": "scalecalc-next",
   "version": "0.1.0",
-  "private": true,
+  "description": "An offline-first, client-side calculator and financial/utility insights web application built with Next.js, React, and TypeScript.",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rishiios/scalecalc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rishiios/scalecalc/issues"
+  },
+  "homepage": "https://github.com/rishiios/scalecalc#readme",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
